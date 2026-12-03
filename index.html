@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>До Нового 2027 года</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+<canvas id="c"></canvas>
+<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+<audio id="finalAudio" src="final.mp3" preload="auto"></audio>
+<div class="garland" id="garland" aria-hidden="true"></div>
+<div id="final" aria-live="off">
+  <div id="finLbl">До Нового года по Москве</div>
+  <div id="finRing"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="fr-bg" cx="100" cy="100" r="88"/><circle class="fr-fg" id="finArc" cx="100" cy="100" r="88"/></svg><div id="finNum"></div></div>
+  <div id="finMsg"></div>
+</div>
+
+<main>
+  <div class="ann" id="ann" role="status" aria-live="polite">📢 <span id="annTxt"></span></div>
+  <p class="greet" id="greet"></p>
+  <div class="admbadge" id="admBadge">👑 Администратор</div>
+  <h1 id="title">До <b>Нового 2027 года</b><br>осталось</h1>
+  <div class="timer" id="timer" role="timer" aria-live="off">
+    <div class="box"><span id="d">00</span><small id="dl">дней</small></div>
+    <div class="box"><span id="h">00</span><small id="hl">часов</small></div>
+    <div class="box"><span id="m">00</span><small id="ml">минут</small></div>
+    <div class="box"><span id="s">00</span><small id="sl">секунд</small></div>
+  </div>
+  <div class="yprog" id="yprog">
+    <div class="ybar"><i id="yBar"></i></div>
+    <p id="yTxt">2026 год пройден на 0.0%</p>
+  </div>
+  <p class="msk" id="msk"></p>
+  <p class="city" id="city" aria-live="off"></p>
+  <form id="f" autocomplete="off">
+    <input id="wish" maxlength="60" placeholder="Напиши желание..." aria-label="Твоё желание">
+    <button type="submit">Загадать</button>
+  </form>
+  <p class="warn" id="warn" role="alert"></p>
+  <div class="row">
+    <button type="button" id="bFire">🎆 Салют</button>
+    <button type="button" id="bConf">🎊 Конфетти</button>
+    <button type="button" id="bLight">💡 Гирлянда</button>
+    <button type="button" id="bSnow" aria-pressed="true">❄️ Снег: Легкий снег</button>
+    <button type="button" id="bSnd" aria-pressed="false">🔊 Звук</button>
+    <button type="button" id="bMus" aria-pressed="false">🎵 Музыка</button>
+    <button type="button" id="bNew">✨ Чего нового?</button>
+    <button type="button" id="bPred">🔮 Предсказание</button>
+    <button type="button" id="bAch">🏆 Достижения (0/16)</button>
+    <button type="button" id="bTheme">🎨 Темы</button>
+    <button type="button" id="bLink">🎁 Сделать именную ссылку</button>
+  </div>
+  <p class="hint">Тапни где угодно — туда взлетит ракета. Лампочки гирлянды тоже нажимаются.</p>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="sheet">
+    <h2 id="mt">✨ Чего нового?</h2>
+    <div class="v11"><h3>Версия 1.3 — «Новогоднее чудо» <span class="tag">НОВОЕ</span></h3><ul><li class="new"><b>Ёлка желаний</b>Загадай желание — на центральной ёлке загорится разноцветный шарик (до 12 штук). Нажми на шарик, чтобы прочитать желание или снять его.</li><li class="new"><b>Новогодняя почта</b>В именной ссылке выбирай готовое поздравление или пиши своё и стиль открытки: «Снежная», «Золотая» или «Неон». Друг увидит открытку «Для тебя, Имя!» с кнопкой «Открыть подарок».</li><li class="new"><b>Живой снег</b>Плавные снежинки на фоне. Кнопка «❄️ Снег» переключает «Легкий снег», «Метель» и «Выкл», выбор запоминается.</li><li class="new"><b>Прогресс 2026 года</b>Под таймером тонкая шкала показывает, на сколько процентов пройден год по Москве.</li><li class="new"><b>Картинка предсказания</b>В окне предсказаний кнопка «📸 Скачать картинку» сохраняет вертикальную карточку 1080×1920 для сторис.</li><li class="new"><b>Режим заставки</b>Полупрозрачная кнопка «👁️» справа вверху прячет весь интерфейс, оставляя гирлянду, таймер, снег и ёлки. Нажми ещё раз, чтобы вернуть всё обратно.</li></ul></div>
+    <div class="v11 old"><h3>Версия 1.2 — Глобальное обновление</h3><ul><li class="new"><b>Фоновая музыка</b>Новогодняя мелодия играет по кругу и плавно включается при первом нажатии на экран. Кнопка «🎵 Музыка» управляет ею отдельно от звуков салютов.</li><li class="new"><b>Система достижений</b>Открывай достижения пяти уровней редкости: от обычных до особых. Часть из них скрыта под «???», пока ты их не найдёшь. Прогресс сохраняется, а результатом можно поделиться с друзьями.</li><li class="new"><b>Вкладка «🎨 Темы»</b>Меняй оформление сайта: «Классическая новогодняя», «Ледяная сказка», «Изумрудный лес» и «Золотой VIP 2027» с золотыми салютами. Новые темы открываются за достижения, выбранная тема запоминается.</li></ul></div>
+    <div class="v11 old"><h3>Версия 1.1.2 — Обновление</h3><ul><li class="new"><b>Исправление багов</b>При смене дня надпись «До Нового года осталось N дней» теперь показывает то же число дней, что и таймер, без расхождения на один день.</li></ul></div>
+    <div class="v11 old"><h3>🔮 Будущие обновления</h3><ul><li class="new"><b>Публичные пожелания</b>В разработке.</li><li class="new"><b>Другие языки</b>В разработке.</li></ul></div>
+    <div class="v11 old"><h3>Версия 1.1.1 — Обновление</h3><ul><li class="new"><b>Живые объявления от разработчика</b>Важные сообщения появляются сверху у всех посетителей сразу, без перезагрузки страницы.</li><li class="new"><b>Столицы СНГ</b>В список городов добавлены Минск, Киев, Астана, Ташкент, Баку, Ереван и Бишкек со своим временем.</li><li class="new"><b>Новая анимация поздравления городов</b>Экран затухает, по центру появляется «🎉 ГОРОД С НОВЫМ ГОДОМ! 🎉» с салютом, и текст больше ничего не перекрывает.</li></ul></div>
+    <div class="v11 old"><h3>Версия 1.1 — Большое обновление</h3><ul><li class="new"><b>Смена дня в полночь по Москве</b>Каждый день в 00:00 МСК интерфейс затухает и появляется надпись, сколько дней осталось до Нового года.</li><li class="new"><b>Предсказания на 2027 год</b>Кнопка «🔮 Предсказание» открывает карточку с новым предсказанием. Его можно скопировать и отправить друзьям.</li><li class="new"><b>Именные ссылки для друзей</b>Кнопка «🎁 Сделать именную ссылку» создаёт адрес, по которому друг увидит поздравление со своим именем.</li></ul></div>
+    <h3>Версия 1.0</h3>
+    <ul id="clog"></ul>
+    <a class="tt" href="https://tiktok.com" target="_blank" rel="noopener noreferrer">🎵 TikTok разработчика (@otschet_2027)</a>
+    <button type="button" id="mClose">Закрыть</button>
+  </div>
+</div>
+<div class="modal" id="pModal" role="dialog" aria-modal="true" aria-labelledby="pt">
+  <div class="sheet center">
+    <h2 id="pt">🔮 Предсказание на 2027 год</h2>
+    <p class="pred" id="pText"></p>
+    <div class="row">
+      <button type="button" id="pCopy">Скопировать</button>
+      <button type="button" id="pImg">📸 Скачать картинку</button>
+      <button type="button" id="pMore">Ещё одно</button>
+      <button type="button" id="pClose">Закрыть</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="wModal" role="dialog" aria-modal="true" aria-labelledby="wmt">
+  <div class="sheet center">
+    <h2 id="wmt">🎄 Твоё желание</h2>
+    <p class="pred" id="wmText"></p>
+    <div class="row">
+      <button type="button" id="wmTake">Снять шарик</button>
+      <button type="button" id="wmClose">Закрыть</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="aModal" role="dialog" aria-modal="true" aria-labelledby="at">
+  <div class="sheet ach">
+    <h2 id="at">🏆 Достижения</h2>
+    <div class="aprog"><i id="aBar"></i></div>
+    <p class="acnt" id="aCnt">0/16</p>
+    <div class="alist" id="aList"></div>
+    <div class="row">
+      <button type="button" id="aShare">Поделиться</button>
+      <button type="button" id="aClose">Закрыть</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="tModal" role="dialog" aria-modal="true" aria-labelledby="tth">
+  <div class="sheet ach">
+    <h2 id="tth">🎨 Темы</h2>
+    <div class="alist" id="tList"></div>
+    <div class="row"><button type="button" id="tClose">Закрыть</button></div>
+  </div>
+</div>
+<div class="ach-toast" id="achToast" role="status" aria-live="polite"></div>
+<div class="modal" id="nModal" role="dialog" aria-modal="true" aria-labelledby="nt">
+  <div class="sheet center">
+    <h2 id="nt">🎁 Именная ссылка</h2>
+    <input id="nName" maxlength="30" placeholder="Имя друга" aria-label="Имя друга" autocomplete="off">
+    <p class="nlbl">Поздравление</p>
+    <div class="row" id="nTpl"></div>
+    <p class="nprev" id="nPrev"></p>
+    <input id="nMsg" maxlength="100" placeholder="Твой текст (до 100 символов)" aria-label="Свой текст поздравления" autocomplete="off" style="display:none">
+    <p class="nlbl">Стиль открытки</p>
+    <div class="row" id="nStyle"></div>
+    <p class="warn" id="nWarn" role="alert"></p>
+    <p class="linkout" id="nOut"></p>
+    <div class="row">
+      <button type="button" id="nGo">Скопировать ссылку</button>
+      <button type="button" id="nClose">Закрыть</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="kModal" role="dialog" aria-modal="true" aria-label="Пин-код">
+  <div class="sheet center">
+    <h2>🔒</h2>
+    <input id="kPin" type="password" inputmode="numeric" maxlength="4" placeholder="Пин-код" autocomplete="off">
+    <p class="warn" id="kWarn" role="alert"></p>
+    <div class="row">
+      <button type="button" id="kOk">Войти</button>
+      <button type="button" id="kClose">Отмена</button>
+    </div>
+  </div>
+</div>
+<div class="dev" id="dev">
+  <b>Режим разработчика</b>
+  <button type="button" id="dDay">Тест смены дня (МСК)</button>
+  <button type="button" id="dFin">Тест финала (10 сек)</button>
+  <button type="button" id="dCity">Тест: Город с Новым годом</button>
+  <button type="button" id="dReset">Сброс времени</button>
+  <div class="sep"></div>
+  <b>📢 Объявление для всех</b>
+  <input id="aText" maxlength="200" placeholder="Сообщение для всех посетителей..." aria-label="Сообщение для всех посетителей" autocomplete="off">
+  <button type="button" id="aPub" class="gold">Опубликовать</button>
+  <button type="button" id="aHide">Скрыть объявление</button>
+  <div class="sep"></div>
+  <button type="button" id="dClose">Закрыть</button>
+</div>
+<div class="rick" id="rick" role="alertdialog" aria-modal="true" aria-label="Доступ запрещён">
+  <div class="alert">🚨 ДОСТУП ЗАПРЕЩЁН! ВЫ ПОПАЛИСЬ! 🚨</div>
+  <div id="rickBox"></div>
+  <button type="button" id="rickClose">Сдаюсь, закрыть</button>
+</div>
+<div class="mail" id="mail" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mcard snow" id="mCard">
+    <div class="mi" id="mIcon">❄️</div>
+    <h2 id="mTitle"></h2>
+    <p id="mText"></p>
+    <button type="button" id="mOpen">🎁 Открыть подарок</button>
+  </div>
+</div>
+<div id="dayMsg" aria-live="polite"></div>
+<div id="cityMsg" aria-live="polite"></div>
+<div id="toast" role="status"></div>
+<a class="tt fix" href="https://tiktok.com" target="_blank" rel="noopener noreferrer">🎵 TikTok разработчика (@otschet_2027)</a>
+<button type="button" class="eye" id="bEye" aria-label="Режим заставки" aria-pressed="false">👁️</button>
+<svg class="tree side l" viewBox="0 0 100 140" aria-hidden="true"><use href="#tr"/></svg>
+<svg class="tree" viewBox="0 0 100 140" aria-hidden="true"><use href="#tr"/></svg>
+<svg class="tree side" viewBox="0 0 100 140" aria-hidden="true"><use href="#tr"/></svg>
+<div class="wtree" id="wtree" role="group" aria-label="Шарики с желаниями"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="tr">
+      <rect x="45" y="118" width="10" height="20" fill="#5b3a22"/>
+      <polygon points="50,40 88,88 12,88" fill="#1f7a4d"/>
+      <polygon points="50,22 84,66 16,66" fill="#27965e"/>
+      <polygon points="50,6 76,44 24,44" fill="#32b873"/>
+      <polygon points="50,0 53,7 61,7 55,12 57,20 50,15 43,20 45,12 39,7 47,7" fill="#ffd88a"/>
+      <circle class="ball" cx="44" cy="30" r="3" fill="#ff5d73"/>
+      <circle class="ball" cx="58" cy="52" r="3.4" fill="#ffd88a" style="animation-delay:.5s"/>
+      <circle class="ball" cx="38" cy="62" r="3.4" fill="#6ec6ff" style="animation-delay:1s"/>
+      <circle class="ball" cx="64" cy="78" r="3.4" fill="#ff5d73" style="animation-delay:.3s"/>
+      <circle class="ball" cx="30" cy="84" r="3.4" fill="#ffd88a" style="animation-delay:1.4s"/>
+      <circle class="ball" cx="50" cy="96" r="3.8" fill="#6ec6ff" style="animation-delay:.8s"/>
+    </g>
+  </defs>
+</svg>
+
+<script src="script.js"></script>
+</body>
+</html>
